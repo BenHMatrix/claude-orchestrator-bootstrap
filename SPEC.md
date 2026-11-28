@@ -134,4 +134,4 @@ Subagents default to inheriting the parent model, so unpinned delegation bills a
 - `~/.claude/projects/-Users-ben/memory/orchestrator-non-interference.md`, `orchestrator-project-overrides-audit.md`, `orchestrator-bootstrap-repo.md`
 - Any project `.claude/settings*.json` found by Step 4
 
-**Canonical source:** the git repo `~/Local/matrix/claude-orchestrator-bootstrap/` holds templates of every file above plus `bin/install.sh`, `bin/audit.sh` and `bin/diff.sh`. Edit there, run `bin/install.sh --apply`, commit. Do not hand-edit the `~/.claude` copies without syncing back.
+**Canonical source:** the git repo `~/Local/claude-orchestrator-bootstrap/` holds templates of every file above plus `bin/install.sh`, `bin/audit.sh` and `bin/diff.sh`. Edit there, run `bin/install.sh --apply`, commit. Do not hand-edit the `~/.claude` copies without syncing back.
