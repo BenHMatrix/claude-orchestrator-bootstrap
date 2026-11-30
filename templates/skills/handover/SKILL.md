@@ -24,10 +24,14 @@ local-only test logins the user has already agreed to keep (say they're local).
   has one, e.g. `myapp-3f`). Use that name in the opener below. No renaming is needed; the user doesn't have to do
   anything here.
 
-## 2. Find or create the handover folder
-- Reuse the project's existing handover folder if there is one (look for recent `SESSION-*.md` / `OPENER-*.md` files
-  beside the repo). Otherwise create a `handover/` folder beside the repo.
-- Do NOT put handover files inside the git repo unless the user already keeps them there.
+## 2. The handover folder — always `<repo root>/handover/`, git-ignored
+- The repo is the one this session's work is about (`git rev-parse --show-toplevel` from the project folder). The
+  folder is always `<repo root>/handover/` — one per repo, never named after a topic.
+- Keep it out of git without touching tracked files: if `git check-ignore -q handover/` says it is not ignored, add
+  the line `/handover/` to `<repo root>/.git/info/exclude` (local-only; never edit the committed `.gitignore` for this).
+- First handover in a repo: create the folder. If older handover notes for this project live elsewhere, mention them
+  to the user rather than moving them yourself.
+- Record the folder in the project's auto-memory (step 5) so later sessions read it from there instead of searching.
 
 ## 3. Write or update the session notes — `SESSION-<YYYY-MM-DD>-<topic>.md`
 If a session file for this work already exists, append a dated section instead of starting a new file. Cover:
@@ -63,7 +67,8 @@ The session that did the previous work is still open as `<name from step 1>`.
 
 ## 5. Update auto-memory
 - Update (or create) the project memory entry for this work so its one-line pointer in `MEMORY.md` names the new
-  OPENER file. Keep `MEMORY.md` lines short — it only loads the first ~200 lines / 25 KB.
+  OPENER file by its full path (`<repo root>/handover/OPENER-<topic>.md`). Keep `MEMORY.md` lines short — it only
+  loads the first ~200 lines / 25 KB.
 - Save any new standing preference the user gave this session as its own feedback memory.
 
 ## 6. Tell the user
