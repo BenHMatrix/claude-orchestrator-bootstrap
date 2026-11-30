@@ -1,5 +1,11 @@
 # Changelog
 
+## v3 - 2026-11-30
+
+- Skills support: `templates/skills/<name>/` is installed into `~/.claude/skills/<name>/`, backed up and reported like the agents. `bin/diff.sh` compares them too.
+- First skill: `handover`, which hands a full session over to a fresh one (session notes, short opener, one round of steering questions back to the old session).
+- The installer never writes through a symlinked skill folder; it reports `skipped` and moves on.
+
 ## v2 - 2026-10-17
 
 - Opus added as an orchestrator tier and made the default model.

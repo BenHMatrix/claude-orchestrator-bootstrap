@@ -129,6 +129,7 @@ Subagents default to inheriting the parent model, so unpinned delegation bills a
 
 - `~/.claude/CLAUDE.md` — live policy
 - `~/.claude/agents/{explorer,implementer,reviewer,advisor,orchestrator}.md`
+- `~/.claude/skills/<name>/` — template skills (v3: `handover`). Like the agents, they are templates in the repo (`templates/skills/<name>/`) and the installer overwrites the live copy after backup. A skill folder that is a symlink is never written through.
 - `~/.claude/orchestrator-setup-spec.md` — this file
 - `~/.claude/settings.json` — `model` key
 - `~/.claude/projects/-Users-ben/memory/orchestrator-non-interference.md`, `orchestrator-project-overrides-audit.md`, `orchestrator-bootstrap-repo.md`

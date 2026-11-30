@@ -6,16 +6,19 @@
 #   1. Back up every file about to be changed into
 #      $CLAUDE_HOME/backups/orchestrator-<YYYYmmdd-HHMMSS>/ (relative paths kept).
 #   2. Agents: copy the five agent templates into $CLAUDE_HOME/agents/.
-#   3. CLAUDE.md: create it, or move the "## Orchestrator Mode" section (wherever it
+#   3. Skills: copy every file under templates/skills/<name>/ into
+#      $CLAUDE_HOME/skills/<name>/. A skill folder that is a symlink is skipped (reported),
+#      never written through.
+#   4. CLAUDE.md: create it, or move the "## Orchestrator Mode" section (wherever it
 #      is) to the TOP with the template content. Other content is kept byte-identical.
-#   4. Spec: copy SPEC.md to $CLAUDE_HOME/orchestrator-setup-spec.md.
-#   5. settings.json: set top-level "model" to "opus", keeping every other key.
+#   5. Spec: copy SPEC.md to $CLAUDE_HOME/orchestrator-setup-spec.md.
+#   6. settings.json: set top-level "model" to "opus", keeping every other key.
 #      Warn (never remove) if env.CLAUDE_CODE_SUBAGENT_MODEL or an "agent" key exists.
-#   6. Memory: copy every note in templates/memory/ and add missing lines to MEMORY.md.
-#   7. Run bin/audit.sh; exit non-zero if it fails.
-#   8. Remind that changes apply to NEW sessions only.
+#   7. Memory: copy every note in templates/memory/ and add missing lines to MEMORY.md.
+#   8. Run bin/audit.sh; exit non-zero if it fails.
+#   9. Remind that changes apply to NEW sessions only.
 # Before any of this, a preflight check exits 1 if settings.json is invalid JSON.
-# A dry run does steps 2-6 in report-only mode and still runs the audit.
+# A dry run does steps 2-7 in report-only mode and still runs the audit.
 #
 # Env: CLAUDE_HOME (default ~/.claude), PROJECTS_ROOT (default ~/Local)
 
@@ -218,6 +221,29 @@ install_agents() {
   done
 }
 
+# Copies every file of each template skill into $CLAUDE_HOME/skills/<name>/.
+# If $CLAUDE_HOME/skills/<name> is a symlink (someone links the skill from another repo),
+# writing into it would edit that other repo, so it is skipped and reported instead.
+install_skills() {
+  echo "Skills ($CLAUDE_HOME/skills):"
+  local skill_folder name live_folder link_target file relative
+  for skill_folder in "$REPO_DIR"/templates/skills/*/; do
+    [ -d "$skill_folder" ] || continue
+    name="$(basename "$skill_folder")"
+    live_folder="$CLAUDE_HOME/skills/$name"
+    if [ -L "$live_folder" ]; then
+      link_target="$(readlink "$live_folder")"
+      echo "  skipped      skills/$name (is a symlink to $link_target; remove it to let this installer own the skill)"
+      continue
+    fi
+    # find lists every file in the skill folder, including any in subfolders.
+    while IFS= read -r file; do
+      relative="${file#"$skill_folder"}"
+      sync_file "$file" "$live_folder/$relative" "skills/$name/$relative"
+    done < <(find "$skill_folder" -type f | sort)
+  done
+}
+
 install_claude_md() {
   echo "CLAUDE.md:"
   build_claude_md "$SCRATCH/CLAUDE.md"
@@ -277,6 +303,7 @@ echo "CLAUDE_HOME=$CLAUDE_HOME"
 echo
 
 install_agents
+install_skills
 install_claude_md
 install_spec
 install_settings

@@ -109,6 +109,14 @@ compare_claude_md
 for agent in explorer implementer reviewer advisor orchestrator; do
   compare_files "agents/$agent.md" "$REPO_DIR/templates/agents/$agent.md" "$CLAUDE_HOME/agents/$agent.md"
 done
+for skill_folder in "$REPO_DIR"/templates/skills/*/; do
+  [ -d "$skill_folder" ] || continue
+  skill_name="$(basename "$skill_folder")"
+  while IFS= read -r file; do
+    relative="${file#"$skill_folder"}"
+    compare_files "skills/$skill_name/$relative" "$file" "$CLAUDE_HOME/skills/$skill_name/$relative"
+  done < <(find "$skill_folder" -type f | sort)
+done
 compare_files "SPEC.md" "$REPO_DIR/SPEC.md" "$CLAUDE_HOME/orchestrator-setup-spec.md"
 for path in "$REPO_DIR"/templates/memory/*.md; do
   note="$(basename "$path")"

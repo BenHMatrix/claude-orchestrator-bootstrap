@@ -50,12 +50,21 @@ The installer writes:
 | Target                                              | Action                                                                 |
 |-----------------------------------------------------|------------------------------------------------------------------------|
 | `~/.claude/agents/*.md`                             | Five agent files, overwritten after backup                             |
+| `~/.claude/skills/<name>/*`                         | Template skills (currently `handover`), overwritten after backup; a symlinked skill folder is skipped |
 | `~/.claude/CLAUDE.md`                               | `## Orchestrator Mode` section placed at the top; other content kept    |
 | `~/.claude/orchestrator-setup-spec.md`              | Copy of `SPEC.md`                                                      |
 | `~/.claude/settings.json`                           | `"model": "opus"`; no other key touched                                |
 | `~/.claude/projects/<home>/memory/`                 | Memory notes and their `MEMORY.md` index lines                         |
 
 Every file about to change is first copied to `~/.claude/backups/orchestrator-<timestamp>/`. A second `--apply` reports everything unchanged.
+
+## Skills
+
+Skills are installed the same way as agents: files under `templates/skills/<name>/` are copied to `~/.claude/skills/<name>/`, backed up first when they differ, and `bin/diff.sh` reports drift. Currently one skill ships:
+
+- `/handover` hands a session over to a fresh one: it writes session notes and a short opener file, and keeps the old session reachable for one round of steering questions. It pairs with the orchestrator pattern, since subagents keep the main context small and a handover is planned at about 60-70% full. It is `disable-model-invocation: true`, so it only runs when you type `/handover`.
+
+If `~/.claude/skills/<name>` is a symlink (for example linked from another repo), the installer does not write through it. It prints `skipped skills/<name> (is a symlink to ...)` and carries on; remove the link if you want this installer to own that skill.
 
 ## Upgrading an existing setup
 
@@ -116,6 +125,7 @@ SPEC.md                            design rationale and constraints
 templates/
   CLAUDE.orchestrator-section.md   the "## Orchestrator Mode" section
   agents/                          explorer, implementer, reviewer, advisor, orchestrator
+  skills/                          one folder per skill (handover)
   memory/                          memory notes and MEMORY.index-lines.md
 bin/
   install.sh                       dry run by default; --apply to write
