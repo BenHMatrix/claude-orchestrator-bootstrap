@@ -1,6 +1,6 @@
 ---
 name: handover
-description: Hand this session's work over to a fresh Claude Code session — write the session notes and a short opener file, rename this session so the new one can message it, and print the line to paste into a new tab. Use when the context window is getting full or a new phase of work starts.
+description: Hand this session's work over to a fresh Claude Code session — write the session notes and a short opener file that names this session so the new one can message it, and print the line to paste into a new tab. Use when the context window is getting full or a new phase of work starts.
 argument-hint: "[topic, e.g. ui-qol-round5]"
 disable-model-invocation: true
 ---
@@ -20,9 +20,9 @@ Write for a cold reader who has none of this conversation. Plain English. No sec
 local-only test logins the user has already agreed to keep (say they're local).
 
 ## 1. Make this session reachable
-- Pick a stable name: `<project>-<topic>` (e.g. `myapp-ui-qol-round5`), short, kebab-case.
-- Tell the user to run `/rename <name>` in THIS tab (a skill can't run slash commands). Use that name in the opener
-  below. If the user has already named the session, use the existing name (`ListAgents` shows this session's name).
+- Find this session's own name: call `ListAgents` — its first line says "This session is <name>" (every session
+  has one, e.g. `myapp-3f`). Use that name in the opener below. No renaming is needed; the user doesn't have to do
+  anything here.
 
 ## 2. Find or create the handover folder
 - Reuse the project's existing handover folder if there is one (look for recent `SESSION-*.md` / `OPENER-*.md` files
@@ -69,7 +69,6 @@ The session that did the previous work is still open as `<name from step 1>`.
 ## 6. Tell the user
 End with a short message:
 - Any uncommitted work (or confirm everything is committed) and anything not pushed.
-- The `/rename <name>` line to run in this tab (if not already named).
 - The line to paste into a NEW tab:
   `Read <absolute path to OPENER file>`
 - A reminder: answer the new session's one steering message from this tab, then close this tab to stop it costing
